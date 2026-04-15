@@ -1,0 +1,475 @@
+.mentor-review {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(37, 99, 235, 0.08);
+  margin-bottom: 2rem;
+}
+
+/* No Submission Message */
+.no-submission-message {
+  text-align: center;
+  padding: 2rem;
+  color: var(--text-secondary);
+}
+
+.no-submission-message .icon {
+  font-size: 2rem;
+  display: block;
+  margin-bottom: 0.5rem;
+}
+
+/* Review Title */
+.review-title {
+  margin: 0 0 1.5rem;
+  color: var(--text-primary);
+  font-size: 1.1rem;
+}
+
+/* Submission Details */
+.submission-details {
+  background: linear-gradient(135deg, #f8fafc 0%, #f1f5f9 100%);
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.submission-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px solid rgba(37, 99, 235, 0.1);
+}
+
+.meta-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.meta-label {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--text-secondary);
+  letter-spacing: 0.5px;
+}
+
+.meta-value {
+  font-size: 0.95rem;
+  color: var(--text-primary);
+  font-weight: 500;
+}
+
+.meta-status {
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  width: fit-content;
+}
+
+.meta-status.pending-review {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.meta-status.revisions-required {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.meta-status.approved {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+/* Student Summary */
+.student-summary {
+  margin-bottom: 1.5rem;
+}
+
+.student-summary h4 {
+  margin: 0 0 0.75rem;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.summary-content {
+  background: var(--white);
+  padding: 1rem;
+  border-radius: 6px;
+  border-left: 4px solid var(--primary-color);
+  color: var(--text-primary);
+  line-height: 1.6;
+  word-break: break-word;
+  white-space: pre-wrap;
+}
+
+/* Student Files */
+.student-files {
+  margin-top: 1.5rem;
+}
+
+.student-files h4 {
+  margin: 0 0 1rem;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.files-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.file-download-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1rem;
+  background: var(--white);
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  transition: all 0.3s ease;
+}
+
+.file-download-item:hover {
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-sm);
+}
+
+.file-info-download {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex: 1;
+}
+
+.file-icon-download {
+  font-size: 1.2rem;
+}
+
+.file-details-download {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.file-name-download {
+  font-weight: 500;
+  color: var(--text-primary);
+  word-break: break-word;
+}
+
+.file-size-download {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+}
+
+.btn-download {
+  padding: 0.5rem 1rem;
+  background: var(--primary-color);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.btn-download:hover {
+  background: var(--secondary-color);
+  transform: translateY(-1px);
+}
+
+/* Review Form */
+.review-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 2px solid var(--border-color);
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+/* Status Options */
+.status-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.status-option {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding: 1rem;
+  border: 2px solid var(--border-color);
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.status-option input[type="radio"] {
+  margin-top: 3px;
+  cursor: pointer;
+  accent-color: var(--primary-color);
+}
+
+.status-option:hover {
+  border-color: var(--primary-color);
+  background: rgba(37, 99, 235, 0.02);
+}
+
+.status-option input[type="radio"]:checked + .option-label,
+.status-option input[type="radio"]:checked ~ .option-hint {
+  color: var(--primary-color);
+}
+
+.option-label {
+  font-weight: 600;
+  color: var(--text-primary);
+  flex: 1;
+}
+
+.option-hint {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Feedback Textarea */
+.feedback-textarea {
+  padding: 1rem;
+  border: 2px solid rgba(15, 76, 92, 0.15);
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: var(--text-primary);
+  resize: vertical;
+  transition: border-color 0.3s ease;
+}
+
+.feedback-textarea:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 3px rgba(15, 76, 92, 0.15);
+}
+
+.char-count {
+  text-align: right;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Submit Button */
+.btn-submit-review {
+  padding: 1rem;
+  background: var(--gradient-primary);
+  color: var(--white);
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 20px rgba(15, 76, 92, 0.2);
+}
+
+.btn-submit-review:hover:not(:disabled) {
+  background: var(--secondary-color);
+  transform: translateY(-2px);
+  box-shadow: 0 14px 24px rgba(15, 76, 92, 0.3);
+}
+
+.btn-submit-review:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Review Complete Message */
+.review-complete-message {
+  padding: 2rem;
+  text-align: center;
+  background: linear-gradient(135deg, rgba(22, 163, 74, 0.08) 0%, rgba(15, 76, 92, 0.08) 100%);
+  border-radius: 8px;
+  border-left: 4px solid var(--success-color);
+}
+
+.completion-badge {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 2rem;
+  margin: 0 auto 1rem;
+  font-weight: bold;
+}
+
+.completion-badge.approved {
+  background: #d1fae5;
+  color: #059669;
+}
+
+.completion-badge.revision-requested {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.review-complete-message h4 {
+  margin: 0 0 0.5rem;
+  color: var(--text-primary);
+}
+
+.review-status-text {
+  margin: 0 0 1.5rem;
+  color: var(--text-secondary);
+}
+
+.review-feedback-display {
+  text-align: left;
+  background: var(--white);
+  padding: 1rem;
+  border-radius: 6px;
+  margin-bottom: 1rem;
+  border-left: 4px solid var(--primary-color);
+}
+
+.review-feedback-display h5 {
+  margin: 0 0 0.75rem;
+  color: var(--text-primary);
+  font-size: 0.9rem;
+}
+
+.feedback-display-content {
+  color: var(--text-primary);
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+.review-date {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+/* Payment Confirmation */
+.payment-confirmation-section {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  background: linear-gradient(135deg, #fef08a 0%, #fef3c7 100%);
+  border-radius: 8px;
+  border-left: 4px solid #d97706;
+}
+
+.payment-status-alert {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding: 1rem;
+  background: var(--white);
+  border-radius: 6px;
+  border-left: 4px solid #d97706;
+}
+
+.payment-status-alert .alert-icon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.payment-status-alert h5 {
+  margin: 0 0 0.25rem;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+}
+
+.payment-status-alert p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+}
+
+.btn-confirm-payment {
+  width: 100%;
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, #059669 0%, #047857 100%);
+  color: var(--white);
+  border: none;
+  border-radius: 6px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.btn-confirm-payment:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(5, 150, 105, 0.4);
+}
+
+.btn-confirm-payment:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* Revision History */
+.revision-history {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--border-color);
+}
+
+.revision-badge {
+  display: inline-block;
+  padding: 0.5rem 1rem;
+  background: #fef3c7;
+  color: #92400e;
+  border-radius: 20px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .mentor-review {
+    padding: 1.5rem;
+  }
+
+  .submission-meta {
+    grid-template-columns: 1fr;
+  }
+
+  .file-download-item {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .btn-download {
+    width: 100%;
+    text-align: center;
+  }
+
+  .review-form {
+    gap: 1rem;
+  }
+}

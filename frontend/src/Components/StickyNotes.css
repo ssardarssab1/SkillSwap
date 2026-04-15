@@ -1,0 +1,339 @@
+/* Sticky Notes Section */
+.sticky-notes-section {
+  position: relative;
+  min-height: 400px;
+  background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+  border-top: 1px solid var(--border-color);
+  border-bottom: 1px solid var(--border-color);
+  overflow: hidden;
+}
+
+/* Add decorative background pattern */
+.sticky-notes-section::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-image: 
+    radial-gradient(circle at 20% 30%, rgba(37, 99, 235, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(14, 165, 233, 0.05) 0%, transparent 50%),
+    radial-gradient(circle at 40% 80%, rgba(5, 150, 105, 0.05) 0%, transparent 50%);
+  pointer-events: none;
+}
+
+.sticky-notes-wrapper {
+  position: relative;
+  width: 100%;
+  max-width: 1000px;
+  height: 300px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Decorative floating elements */
+.sticky-notes-section::after {
+  content: '';
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background-image: 
+    url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="%232563eb" opacity="0.3"/><circle cx="80" cy="30" r="1.5" fill="%230ea5e9" opacity="0.4"/><circle cx="60" cy="70" r="1" fill="%23059669" opacity="0.3"/><circle cx="30" cy="80" r="2.5" fill="%232563eb" opacity="0.2"/></svg>');
+  background-size: 200px 200px;
+  background-repeat: repeat;
+  animation: float 20s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes float {
+  0% { transform: translateY(0px) rotate(0deg); }
+  100% { transform: translateY(-10px) rotate(360deg); }
+}
+
+/* Left side decorative elements */
+.sticky-notes-wrapper::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 120px;
+  height: 200px;
+  background: linear-gradient(45deg, transparent 0%, rgba(37, 99, 235, 0.1) 50%, transparent 100%);
+  border-radius: 60px;
+  z-index: 1;
+}
+
+/* Right side decorative elements */
+.sticky-notes-wrapper::after {
+  content: '';
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 120px;
+  height: 200px;
+  background: linear-gradient(-45deg, transparent 0%, rgba(14, 165, 233, 0.1) 50%, transparent 100%);
+  border-radius: 60px;
+  z-index: 1;
+}
+
+/* Add decorative icons to left and right sides */
+.sticky-notes-section .decoration-left,
+.sticky-notes-section .decoration-right {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+}
+
+.sticky-notes-section .decoration-left {
+  left: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+}
+
+.sticky-notes-section .decoration-right {
+  right: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+  align-items: center;
+}
+
+.decoration-icon {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  color: var(--white);
+  animation: pulse 3s ease-in-out infinite;
+  box-shadow: var(--shadow);
+}
+
+.decoration-icon:nth-child(1) {
+  background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+  animation-delay: 0s;
+}
+
+.decoration-icon:nth-child(2) {
+  background: linear-gradient(135deg, var(--accent-color), var(--success-color));
+  animation-delay: 1s;
+}
+
+.decoration-icon:nth-child(3) {
+  background: linear-gradient(135deg, var(--warning-color), var(--danger-color));
+  animation-delay: 2s;
+}
+
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.1); }
+}
+
+/* Instruction Label with Lock Icon */
+.notes-instruction-label {
+  position: absolute;
+  top: -20px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(37, 99, 235, 0.08);
+  border: 1px solid rgba(37, 99, 235, 0.3);
+  border-radius: 20px;
+  padding: 0.75rem 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+  color: var(--primary-color);
+  font-weight: 500;
+  z-index: 10;
+  backdrop-filter: blur(8px);
+  animation: slideDownFade 0.6s ease-out;
+  white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.12);
+}
+
+.notes-instruction-label i {
+  font-size: 0.9rem;
+  color: var(--primary-color);
+}
+
+@keyframes slideDownFade {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
+/* Original sticky note styles with improved positioning */
+.sticky-note {
+  position: absolute;
+  background: var(--white);
+  border-radius: 8px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 500;
+  color: var(--text-primary);
+  border: 1px solid var(--border-color);
+  z-index: 5;
+  transition: all 0.3s ease;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: inherit;
+}
+
+.sticky-note:hover {
+  transform: translateY(-5px) !important;
+  box-shadow: var(--shadow-xl);
+}
+
+.sticky-note:active {
+  transform: translateY(-2px) !important;
+}
+
+.large-note {
+  width: 200px;
+  height: 200px;
+  font-size: 1rem;
+  background: var(--primary-color);
+  color: var(--white);
+  z-index: 6;
+  border: none;
+  box-shadow: var(--shadow-lg);
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.large-note:hover {
+  background: var(--secondary-color);
+  transform: translate(-50%, -50%) translateY(-8px) !important;
+}
+
+.small-note {
+  width: 140px;
+  height: 100px;
+  font-size: 0.875rem;
+  z-index: 5;
+}
+
+.left-note {
+  left: calc(50% - 150px);
+  top: 40%;
+  transform: translate(-50%, -50%) rotate(-5deg);
+  background: var(--accent-color);
+  color: var(--white);
+  border: none;
+}
+
+.left-note:hover {
+  background: var(--success-color);
+  transform: translate(-50%, -50%) rotate(-5deg) translateY(-8px) !important;
+}
+
+.right-note {
+  left: calc(50% + 150px);
+  top: 60%;
+  transform: translate(-50%, -50%) rotate(5deg);
+  background: var(--success-color);
+  color: var(--white);
+  border: none;
+}
+
+.right-note:hover {
+  background: var(--accent-color);
+  transform: translate(-50%, -50%) rotate(5deg) translateY(-8px) !important;
+}
+
+/* Remove transitions - instant appearance/disappearance */
+.sticky-notes-wrapper.scrolled .small-note {
+  opacity: 0;
+  transform: translate(-50%, -50%) translateY(-50px) scale(0.9);
+}
+
+.sticky-notes-wrapper.scrolled-large .large-note {
+  opacity: 0;
+  transform: translate(-50%, -50%) translateY(-75px) scale(0.9);
+}
+
+/* Responsive Design for Sticky Notes */
+@media (max-width: 768px) {
+  .sticky-notes-section .decoration-left,
+  .sticky-notes-section .decoration-right {
+    display: none;
+  }
+  
+  .sticky-notes-wrapper::before,
+  .sticky-notes-wrapper::after {
+    display: none;
+  }
+  
+  .sticky-notes-wrapper {
+    height: 250px;
+  }
+  
+  .notes-instruction-label {
+    top: 15px;
+    padding: 0.6rem 1.2rem;
+    font-size: 0.75rem;
+    white-space: normal;
+    max-width: 90%;
+    text-align: center;
+  }
+  
+  .large-note {
+    width: 160px;
+    height: 160px;
+    font-size: 0.9rem;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+  }
+  
+  .small-note {
+    width: 110px;
+    height: 80px;
+    font-size: 0.8rem;
+  }
+  
+  .left-note { 
+    left: calc(50% - 100px);
+    top: 45%;
+    transform: translate(-50%, -50%) rotate(-5deg);
+  }
+  
+  .right-note { 
+    left: calc(50% + 100px);
+    top: 55%;
+    transform: translate(-50%, -50%) rotate(5deg);
+  }
+
+  /* Remove mobile transitions as well */
+  .sticky-notes-wrapper.scrolled .small-note {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(-50px) scale(0.9);
+  }
+
+  .sticky-notes-wrapper.scrolled-large .large-note {
+    opacity: 0;
+    transform: translate(-50%, -50%) translateY(-75px) scale(0.9);
+  }
+}

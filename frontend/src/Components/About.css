@@ -1,0 +1,268 @@
+.about {
+  padding-top: 0px;
+  min-height: calc(100vh - 80px);
+  width: 100%;
+}
+
+.about-header {
+  background: var(--gradient-primary);
+  color: var(--white);
+  padding: 6rem 2rem;
+  width: 100%;
+  position: relative;
+  overflow: hidden;
+}
+
+.about-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><radialGradient id="a" cx="50%" cy="50%"><stop offset="0%" stop-color="%23ffffff" stop-opacity="0.1"/><stop offset="100%" stop-color="%23ffffff" stop-opacity="0"/></radialGradient></defs><circle cx="300" cy="200" r="100" fill="url(%23a)"/><circle cx="700" cy="600" r="120" fill="url(%23a)"/></svg>');
+  opacity: 0.3;
+}
+
+.about-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 2;
+}
+
+.about-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: 800px;
+}
+
+.about-text h1 {
+  color: var(--white);
+  font-size: 3.5rem;
+  margin-bottom: 2rem;
+  font-weight: 800;
+  line-height: 1.1;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.about-text p {
+  color: rgba(255, 255, 255, 0.9);
+  font-size: 1.25rem;
+  line-height: 1.6;
+  max-width: 600px;
+  font-weight: 400;
+}
+
+/* About Image Section - Now used as background */
+.about-image {
+  display: none;
+}
+
+.about-illustration {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.central-element {
+  position: relative;
+  z-index: 3;
+}
+
+.about-circle {
+  width: 120px;
+  height: 120px;
+  background: var(--white);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+  animation: float-about 3s ease-in-out infinite;
+}
+
+.about-circle i {
+  font-size: 3rem;
+  color: var(--danger-color);
+}
+
+@keyframes float-about {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-10px) rotate(5deg); }
+}
+
+.floating-elements {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  top: 0;
+  left: 0;
+}
+
+.element-item {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(10px);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--white);
+  font-size: 1.5rem;
+  animation: float-element 4s ease-in-out infinite;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+}
+
+.element-item:nth-child(1) {
+  top: 15%;
+  left: 25%;
+  animation-delay: 0s;
+}
+
+.element-item:nth-child(2) {
+  top: 25%;
+  right: 20%;
+  animation-delay: 0.8s;
+}
+
+.element-item:nth-child(3) {
+  bottom: 30%;
+  left: 15%;
+  animation-delay: 1.6s;
+}
+
+.element-item:nth-child(4) {
+  bottom: 20%;
+  right: 30%;
+  animation-delay: 2.4s;
+}
+
+.element-item:nth-child(5) {
+  top: 50%;
+  left: 8%;
+  animation-delay: 3.2s;
+}
+
+@keyframes float-element {
+  0%, 100% { transform: translateY(0px) scale(1) rotate(0deg); }
+  50% { transform: translateY(-12px) scale(1.05) rotate(180deg); }
+}
+
+.mission {
+  padding: 6rem 2rem;
+  background: var(--white);
+  text-align: center;
+}
+
+.mission h2 {
+  color: var(--text-primary);
+  margin-bottom: 2rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.mission p {
+  color: var(--text-secondary);
+  font-size: 1.25rem;
+  max-width: 800px;
+  margin: 0 auto;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+.values {
+  padding: 6rem 2rem;
+  background: var(--light-gray);
+}
+
+.values h2 {
+  text-align: center;
+  color: var(--text-primary);
+  margin-bottom: 4rem;
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.value-card {
+  background: var(--white);
+  padding: 3rem 2rem;
+  border-radius: 20px;
+  box-shadow: var(--shadow);
+  text-align: center;
+  transition: all 0.3s ease;
+  border-top: 4px solid var(--primary-color);
+}
+
+.value-card:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--shadow-lg);
+}
+
+.value-card h3 {
+  color: var(--text-primary);
+  margin-bottom: 1rem;
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.value-card p {
+  color: var(--text-secondary);
+  font-size: 1.125rem;
+  line-height: 1.6;
+  font-weight: 400;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .about-container {
+    padding: 0 1rem;
+  }
+  
+  .about-content {
+    align-items: center;
+    text-align: center;
+  }
+  
+  .about-text h1 {
+    font-size: 2.5rem;
+  }
+  
+  .about-text p {
+    font-size: 1.1rem;
+  }
+  
+  .about-circle {
+    width: 80px;
+    height: 80px;
+  }
+  
+  .about-circle i {
+    font-size: 2rem;
+  }
+  
+  .element-item {
+    width: 45px;
+    height: 45px;
+    font-size: 1.2rem;
+  }
+}

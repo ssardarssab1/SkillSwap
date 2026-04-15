@@ -1,0 +1,527 @@
+.student-dashboard {
+  padding: 6rem 2rem 2rem;
+  min-height: 100vh;
+  background: var(--light-gray);
+}
+
+/* ====== HERO SECTION ====== */
+.dashboard-hero {
+  position: relative;
+  height: 280px;
+  background: linear-gradient(135deg, #0f4c5c 0%, #1d7a7a 60%, #f97316 120%);
+  background-size: cover;
+  background-position: center;
+  overflow: hidden;
+  margin-bottom: 3rem;
+}
+
+.dashboard-hero::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="a" patternUnits="userSpaceOnUse" width="100" height="100"><circle cx="50" cy="50" r="30" fill="rgba(255,255,255,0.05)"/><circle cx="50" cy="50" r="45" fill="none" stroke="rgba(255,255,255,0.03)" stroke-width="1"/></pattern></defs><rect width="1000" height="1000" fill="url(%23a)"/></svg>');
+  opacity: 0.5;
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(15, 76, 92, 0.75) 0%, rgba(15, 76, 92, 0.9) 45%, rgba(249, 115, 22, 0.6) 100%);
+  z-index: 1;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 2rem;
+  color: var(--white);
+}
+
+.dashboard-hero h1 {
+  font-size: 2.75rem;
+  font-weight: 800;
+  margin: 0 0 0.75rem 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  letter-spacing: -1px;
+}
+
+.dashboard-hero p {
+  font-size: 1.25rem;
+  margin: 0;
+  opacity: 0.95;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+
+/* ====== STATS CONTAINER ====== */
+.dashboard-stats-container {
+  max-width: 1200px;
+  margin: 0 auto -1.5rem 2rem;
+  padding: 0 2rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1.5rem;
+  position: relative;
+  z-index: 3;
+}
+
+.dashboard-stat-card {
+  background: var(--white);
+  padding: 1.75rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow);
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(15, 76, 92, 0.12);
+}
+
+.dashboard-stat-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 30px rgba(15, 76, 92, 0.18);
+}
+
+.dashboard-stat-card.stat-primary {
+  border-left: 4px solid var(--primary-color);
+}
+
+.dashboard-stat-card.stat-blue {
+  border-left: 4px solid #3b82f6;
+}
+
+.dashboard-stat-card.stat-orange {
+  border-left: 4px solid #f97316;
+}
+
+.dashboard-stat-card.stat-green {
+  border-left: 4px solid #10b981;
+}
+
+.stat-icon-circle {
+  font-size: 2.25rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 50px;
+}
+
+.stat-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  line-height: 1;
+}
+
+.stat-text {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+/* ====== PROJECTS SECTION ====== */
+.projects-section {
+  max-width: 1200px;
+  margin: 3rem auto 0;
+  padding: 0 2rem 3rem;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.section-header h2 {
+  color: var(--text-primary);
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.projects-count {
+  background: rgba(15, 76, 92, 0.12);
+  color: var(--primary-color);
+  padding: 0.5rem 1rem;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+/* ====== PROJECTS LIST CONTAINER ====== */
+.projects-list-container {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+/* ====== STUDENT PROJECT LINK ====== */
+.student-project-link {
+  text-decoration: none;
+  color: inherit;
+  display: block;
+}
+
+/* ====== STUDENT PROJECT ITEM ====== */
+.student-project-item {
+  background: var(--white);
+  border-radius: 12px;
+  padding: 1.75rem;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: all 0.3s ease;
+  border: 1px solid rgba(15, 76, 92, 0.12);
+  gap: 2rem;
+}
+
+.student-project-item:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow);
+  border-color: rgba(15, 76, 92, 0.2);
+}
+
+.project-left {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.5rem;
+  flex: 1;
+}
+
+.status-indicator {
+  width: 60px;
+  height: 60px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  font-size: 1.75rem;
+}
+
+.status-indicator.status-uploaded {
+  background: var(--status-uploaded-bg);
+  color: var(--status-uploaded);
+}
+
+.status-indicator.status-assigned {
+  background: var(--status-assigned-bg);
+  color: var(--status-assigned);
+}
+
+.status-indicator.status-in-progress {
+  background: var(--status-progress-bg);
+  color: var(--status-progress);
+}
+
+.status-indicator.status-under-review {
+  background: var(--status-review-bg);
+  color: var(--status-review);
+}
+
+.status-indicator.status-revision-requested {
+  background: var(--status-revision-bg);
+  color: #92400e;
+}
+
+.status-indicator.status-approved {
+  background: var(--status-approved-bg);
+  color: var(--status-approved);
+}
+
+.status-indicator.status-awaiting-payment {
+  background: var(--status-awaiting-bg);
+  color: var(--status-awaiting);
+}
+
+.status-indicator.status-completed {
+  background: var(--status-completed-bg);
+  color: var(--status-completed);
+}
+
+.status-indicator.status-pending,
+.status-indicator.status-default {
+  background: var(--status-pending-bg);
+  color: var(--status-pending);
+}
+
+.status-icon {
+  display: inline-block;
+}
+
+.project-details {
+  flex: 1;
+}
+
+.project-title {
+  color: var(--text-primary);
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem 0;
+}
+
+.project-meta-info {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+}
+
+.meta-icon {
+  font-size: 1.1rem;
+}
+
+.meta-text {
+  font-weight: 500;
+}
+
+.project-right {
+  display: flex;
+  align-items: center;
+}
+
+.status-badge {
+  padding: 0.6rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+}
+
+.status-badge.status-uploaded {
+  background: var(--status-uploaded-bg);
+  color: var(--status-uploaded);
+}
+
+.status-badge.status-assigned {
+  background: var(--status-assigned-bg);
+  color: var(--status-assigned);
+}
+
+.status-badge.status-in-progress {
+  background: var(--status-progress-bg);
+  color: var(--status-progress);
+}
+
+.status-badge.status-under-review {
+  background: var(--status-review-bg);
+  color: var(--status-review);
+}
+
+.status-badge.status-revision-requested {
+  background: var(--status-revision-bg);
+  color: #92400e;
+}
+
+.status-badge.status-approved {
+  background: var(--status-approved-bg);
+  color: var(--status-approved);
+}
+
+.status-badge.status-awaiting-payment {
+  background: var(--status-awaiting-bg);
+  color: var(--status-awaiting);
+}
+
+.status-badge.status-completed {
+  background: var(--status-completed-bg);
+  color: var(--status-completed);
+}
+
+.status-badge.status-pending,
+.status-badge.status-default {
+  background: var(--status-pending-bg);
+  color: var(--status-pending);
+}
+
+/* ====== EMPTY STATE ====== */
+.empty-state {
+  background: var(--white);
+  padding: 4rem 2rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+}
+
+.empty-icon {
+  font-size: 4rem;
+  margin-bottom: 1rem;
+  display: inline-block;
+}
+
+.empty-state h3 {
+  color: var(--text-primary);
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin: 0 0 0.75rem 0;
+}
+
+.empty-state p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  margin: 0;
+  max-width: 500px;
+}
+
+/* ====== LOADING STATE ====== */
+.loading-state {
+  background: var(--white);
+  padding: 4rem 2rem;
+  border-radius: 12px;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid rgba(37, 99, 235, 0.2);
+  border-top-color: var(--primary-color);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.loading-state p {
+  color: var(--text-secondary);
+  font-size: 1.05rem;
+  margin: 0;
+}
+
+/* ====== RESPONSIVE ====== */
+@media (max-width: 768px) {
+  .dashboard-hero {
+    height: 220px;
+    margin-bottom: 2rem;
+  }
+
+  .dashboard-hero h1 {
+    font-size: 2rem;
+  }
+
+  .dashboard-hero p {
+    font-size: 1rem;
+  }
+
+  .dashboard-stats-container {
+    margin-top: -1rem;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .projects-section {
+    padding: 0 1.5rem 2rem;
+    margin: 2rem auto 0;
+  }
+
+  .section-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .student-project-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+    padding: 1.5rem;
+  }
+
+  .project-left {
+    width: 100%;
+  }
+
+  .project-right {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .status-badge {
+    justify-self: flex-start;
+  }
+
+  .project-meta-info {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .dashboard-hero {
+    height: 180px;
+    margin-bottom: 1.5rem;
+  }
+
+  .dashboard-hero h1 {
+    font-size: 1.5rem;
+  }
+
+  .dashboard-hero p {
+    font-size: 0.95rem;
+  }
+
+  .dashboard-stats-container {
+    padding: 0 1rem;
+    margin: -1rem 0 0 0;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+
+  .projects-section {
+    padding: 0 1rem 2rem;
+  }
+
+  .section-header h2 {
+    font-size: 1.4rem;
+  }
+
+  .student-project-item {
+    padding: 1.25rem;
+  }
+
+  .project-title {
+    font-size: 1.1rem;
+  }
+
+  .status-indicator {
+    width: 50px;
+    height: 50px;
+    font-size: 1.5rem;
+  }
+}
+
