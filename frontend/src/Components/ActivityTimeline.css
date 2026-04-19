@@ -4,23 +4,66 @@
   gap: 1rem;
 }
 
-.timeline-row {
+.timeline-item {
   display: grid;
-  grid-template-columns: 16px 1fr;
+  grid-template-columns: 44px 1fr;
   gap: 0.9rem;
   align-items: flex-start;
 }
 
-.timeline-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 999px;
-  margin-top: 0.4rem;
-  background: var(--accent-color);
-  box-shadow: 0 0 0 3px var(--status-review-bg);
+.timeline-gutter {
+  position: relative;
+  display: flex;
+  justify-content: center;
 }
 
-.timeline-content {
+.timeline-gutter::before {
+  content: '';
+  position: absolute;
+  top: 36px;
+  bottom: -18px;
+  width: 2px;
+  background: rgba(15, 76, 92, 0.14);
+  border-radius: 999px;
+}
+
+.timeline-item:last-child .timeline-gutter::before {
+  display: none;
+}
+
+.timeline-marker {
+  width: 32px;
+  height: 32px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  border: 1px solid rgba(15, 76, 92, 0.12);
+  background: rgba(255, 255, 255, 0.9);
+}
+
+.timeline-marker.is-info {
+  background: var(--status-progress-bg);
+  color: var(--status-progress);
+}
+
+.timeline-marker.is-success {
+  background: var(--status-approved-bg);
+  color: var(--status-approved);
+}
+
+.timeline-marker.is-warning {
+  background: var(--status-revision-bg);
+  color: var(--warning-color);
+}
+
+.timeline-marker.is-error {
+  background: var(--status-expired-bg);
+  color: var(--status-expired);
+}
+
+.timeline-card {
   background: var(--surface-2);
   border: 1px solid var(--border-color);
   border-radius: 12px;

@@ -105,6 +105,22 @@
   color: rgba(15, 23, 42, 0.8);
 }
 
+.panel-action {
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid rgba(15, 76, 92, 0.14);
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--text-primary);
+  font-weight: 800;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.panel-action:hover {
+  background: rgba(15, 76, 92, 0.06);
+}
+
 .notifications-empty {
   padding: 1.25rem;
   text-align: center;
@@ -126,6 +142,13 @@
   overflow: auto;
 }
 
+.notifications-row {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  border-bottom: 1px solid rgba(15, 76, 92, 0.08);
+}
+
 .notifications-item {
   width: 100%;
   text-align: left;
@@ -136,7 +159,7 @@
   background: transparent;
   border: none;
   cursor: pointer;
-  border-bottom: 1px solid rgba(15, 76, 92, 0.08);
+  border-bottom: none;
 }
 
 .notifications-item:hover {
@@ -145,6 +168,31 @@
 
 .notifications-item.is-unread {
   background: rgba(14, 165, 233, 0.06);
+}
+
+.notifications-dismiss {
+  width: 34px;
+  flex: 0 0 34px;
+  background: transparent;
+  border: none;
+  color: rgba(15, 23, 42, 0.55);
+  border-radius: 10px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  margin: 10px 10px 10px 0;
+}
+
+.notifications-dismiss:hover {
+  background: rgba(15, 76, 92, 0.08);
+  color: rgba(15, 23, 42, 0.8);
+}
+
+.item-category {
+  font-size: 0.78rem;
+  opacity: 0.85;
+  -webkit-line-clamp: 1;
 }
 
 .item-icon {

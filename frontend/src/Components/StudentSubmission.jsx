@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import api from '../lib/api';
 import { showSuccess, showError } from '../utils/notificationService';
-import { getStatusClass } from '../utils/statusUtils';
+import { getStatusClass, normalizeStatus } from '../utils/statusUtils';
 import './StudentSubmission.css';
 
 const StudentSubmission = ({ project, onSubmit, userRole, token }) => {
@@ -114,10 +114,16 @@ const StudentSubmission = ({ project, onSubmit, userRole, token }) => {
 
   // Check if student already submitted
   const hasSubmitted = project.submissions && project.submissions.length > 0;
-  const isLocked =
-    hasSubmitted &&
-    ['Submitted', 'Resubmitted', 'Approved', 'Awaiting Payment', 'Approved - Awaiting Payment', 'Payment Confirmed', 'Completed'].includes(project.status);
-  const canResubmit = project.status === 'Revision Requested';
+  const normalizedProjectStatus = normalizeStatus(project?.status);
+  const normalizedReviewStatus = normalizeStatus(project?.mentorReview?.status);
+
+  const canResubmit = ['revision requested', 'revision_requested', 'rejected'].includes(normalizedProjectStatus);
+  const isApprovedState =
+    normalizedReviewStatus === 'approved' ||
+    ['approved', 'awaiting payment', 'approved - awaiting payment', 'payment confirmed', 'completed'].includes(normalizedProjectStatus);
+  const isUnderReviewState = ['submitted', 'resubmitted'].includes(normalizedProjectStatus);
+  const isLocked = (isUnderReviewState || isApprovedState) && !canResubmit;
+
   const statusClass = getStatusClass(project.status);
 
   if (userRole !== 'student') {
@@ -146,7 +152,7 @@ const StudentSubmission = ({ project, onSubmit, userRole, token }) => {
         <span className="status-note">Current project stage</span>
       </div>
 
-      {project.mentorReview?.status === 'Revision Requested' && project.mentorReview?.feedback && (
+      {normalizeStatus(project.mentorReview?.status) === 'revision requested' && project.mentorReview?.feedback && (
         <div className="mentor-feedback">
           <div className="feedback-header">Mentor Feedback</div>
           <p>{project.mentorReview.feedback}</p>
@@ -177,7 +183,7 @@ const StudentSubmission = ({ project, onSubmit, userRole, token }) => {
               type="file"
               multiple
               onChange={handleFileChange}
-              disabled={isLocked && !['Revision Requested'].includes(project.status)}
+              disabled={isLocked}
               id="file-input"
               className="file-input"
             />
@@ -219,7 +225,7 @@ const StudentSubmission = ({ project, onSubmit, userRole, token }) => {
                     type="button"
                     className="btn-remove"
                     onClick={() => removeFile(file.name)}
-                    disabled={isLocked && !['Revision Requested'].includes(project.status)}
+                    disabled={isLocked}
                   >
                     ✕
                   </button>
@@ -232,7 +238,7 @@ const StudentSubmission = ({ project, onSubmit, userRole, token }) => {
         <button
           type="submit"
           className="btn-submit-work"
-          disabled={isSubmitting || (isLocked && !['Revision Requested'].includes(project.status))}
+          disabled={isSubmitting || isLocked}
         >
           {isSubmitting ? 'Submitting...' : canResubmit ? 'Submit Revised Work' : 'Submit Work'}
         </button>

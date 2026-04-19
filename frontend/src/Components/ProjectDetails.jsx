@@ -1,7 +1,7 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { useParams, useNavigate, Link, useLocation } from 'react-router-dom';
 import api from '../lib/api';
-import { showSuccess, showError, showWarning } from '../utils/notificationService';
+import { showSuccess, showError, showWarning, showNotification } from '../utils/notificationService';
 import StudentSubmission from './StudentSubmission';
 import MentorReview from './MentorReview';
 import ClientPayment from './ClientPayment';
@@ -29,6 +29,7 @@ const ProjectDetails = () => {
   const [privateChatOpen, setPrivateChatOpen] = useState(false);
   const [selectedChatUser, setSelectedChatUser] = useState(null);
   const [lastNotificationCount, setLastNotificationCount] = useState(0);
+  const openedChatKeyRef = useRef('');
 
   const token = localStorage.getItem('token');
   const fetchProjectDetails = async () => {
@@ -65,6 +66,24 @@ const ProjectDetails = () => {
       loadInitialData();
     }
   }, [id, token]);
+
+  useEffect(() => {
+    if (!project?._id) return;
+
+    const params = new URLSearchParams(location.search);
+    const chatWith = params.get('chatWith');
+    if (!chatWith) return;
+
+    const key = `${project._id}:${chatWith}`;
+    if (openedChatKeyRef.current === key) return;
+    openedChatKeyRef.current = key;
+
+    const providedName = params.get('chatName');
+    const otherName = providedName || 'User';
+
+    setSelectedChatUser({ id: chatWith, name: otherName });
+    setPrivateChatOpen(true);
+  }, [project?._id, location.search]);
 
   useEffect(() => {
     const params = new URLSearchParams(location.search);
@@ -104,11 +123,18 @@ const ProjectDetails = () => {
     if (notificationCount > lastNotificationCount) {
       const latest = project.notifications[notificationCount - 1];
       if (latest && (latest.role === 'all' || latest.role === userRole)) {
-        showSuccess(latest.message, latest.title || 'Project Update');
+        showNotification({
+          type: 'info',
+          category: 'project',
+          title: latest.title || 'Project Update',
+          message: latest.message,
+          link: `/projects/${id}`,
+          meta: { projectId: id },
+        });
       }
       setLastNotificationCount(notificationCount);
     }
-  }, [project?.notifications, lastNotificationCount, userRole]);
+  }, [project?.notifications, lastNotificationCount, userRole, id]);
 
   const handleDelete = async () => {
     if (!window.confirm('Are you sure you want to delete this project?')) return;
@@ -319,10 +345,6 @@ const ProjectDetails = () => {
   const paymentConfirmed = normalizedPaymentStatus === 'confirmed';
   const clientFilesUnlocked = paymentConfirmed;
   const latestSubmission = project.submissions?.[project.submissions.length - 1];
-  const relevantNotifications = (project.notifications || []).filter(
-    (notification) => notification.role === 'all' || notification.role === userRole
-  );
-
   const getStatusColor = (status) => getStatusClass(status);
   const paymentStatusClass =
     paymentConfirmed
@@ -433,23 +455,6 @@ const ProjectDetails = () => {
                       </div>
                     ))}
                   </div>
-                </div>
-              </section>
-            )}
-
-            {relevantNotifications.length > 0 && (
-              <section className="details-section">
-                <h2>Notifications</h2>
-                <div className="project-notification-list">
-                  {relevantNotifications.slice().reverse().map((notification, idx) => (
-                    <div key={`${notification.createdAt}-${idx}`} className="project-notification-item">
-                      <div className="project-notification-title">{notification.title}</div>
-                      <p className="project-notification-message">{notification.message}</p>
-                      <span className="project-notification-date">
-                        {new Date(notification.createdAt).toLocaleString()}
-                      </span>
-                    </div>
-                  ))}
                 </div>
               </section>
             )}

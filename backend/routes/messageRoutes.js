@@ -51,6 +51,52 @@ router.get('/inbox', protect, async (req, res) => {
 });
 
 // -------------------
+// GET inbox for current user (project discussion / common chat)
+// Returns per-project unread counts based on Project.messages[].seenBy
+// -------------------
+router.get('/project-inbox', protect, async (req, res) => {
+  try {
+    const userId = req.user.id;
+
+    const projects = await Project.find({
+      $or: [
+        { createdBy: userId },
+        { assignedMentors: userId },
+        { assignedStudents: userId }
+      ]
+    })
+      .select('title messages updatedAt')
+      .sort({ updatedAt: -1 });
+
+    const inbox = projects.map((project) => {
+      const messages = project.messages || [];
+      const latest = messages.length ? messages[messages.length - 1] : null;
+
+      const unreadCount = messages.filter((msg) => {
+        if (!msg?.sender) return false;
+        const senderId = msg.sender.toString();
+        if (senderId === userId) return false;
+        const seenBy = msg.seenBy || [];
+        return !seenBy.some((id) => id.toString() === userId);
+      }).length;
+
+      return {
+        projectId: project._id,
+        projectTitle: project.title,
+        lastMessage: latest?.message || '',
+        lastMessageAt: latest?.timestamp || project.updatedAt,
+        lastSenderRole: latest?.senderRole || 'user',
+        unreadCount
+      };
+    });
+
+    res.json(inbox);
+  } catch (err) {
+    res.status(500).json({ message: 'Server error' });
+  }
+});
+
+// -------------------
 // GET private chat between two users on a project
 // -------------------
 router.get('/:projectId/:otherId', protect, async (req, res) => {

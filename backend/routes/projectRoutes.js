@@ -457,6 +457,29 @@ router.post('/:id/submit', protect, upload.array('files', 10), async (req, res) 
       return res.status(404).json({ message: 'Project not found' });
     }
 
+    // Block submissions once work is approved / payment flow is active.
+    const lockedStatuses = [
+      'Approved',
+      'Awaiting Payment',
+      'Approved - Awaiting Payment',
+      'Payment Confirmed',
+      'Completed'
+    ];
+
+    if (project.mentorReview?.status === 'Approved' || lockedStatuses.includes(project.status)) {
+      return res.status(400).json({
+        message: 'This project is already approved and can no longer accept submissions.'
+      });
+    }
+
+    // Only allow submissions when actively working or when revisions are requested.
+    const allowedSubmitStatuses = ['Assigned', 'In Progress', 'Revision Requested'];
+    if (!allowedSubmitStatuses.includes(project.status)) {
+      return res.status(400).json({
+        message: `Submissions are not allowed while project status is "${project.status}".`
+      });
+    }
+
     // Check if student is assigned to this project
     if (!project.assignedStudents.some(id => id.toString() === req.user.id)) {
       return res.status(403).json({ message: 'Not assigned to this project' });
@@ -532,6 +555,17 @@ router.post('/:id/submit', protect, upload.array('files', 10), async (req, res) 
       user: req.user.id,
       timestamp: new Date()
     });
+
+    // Notify mentor(s) so they can review the (re)submission.
+    addNotifications(project, [
+      {
+        role: 'mentor',
+        title: isResubmission ? 'Work Resubmitted' : 'New Submission',
+        message: isResubmission
+          ? 'The student resubmitted work for your review.'
+          : 'The student submitted work for your review.'
+      }
+    ]);
 
     await project.save();
     console.log(`Submission saved successfully for project ${req.params.id}`);

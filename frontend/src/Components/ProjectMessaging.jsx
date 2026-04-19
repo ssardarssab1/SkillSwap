@@ -1,6 +1,6 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import api from '../lib/api';
-import { showSuccess, showError } from '../utils/notificationService';
+import { showError } from '../utils/notificationService';
 import './ProjectMessaging.css';
 
 const ProjectMessaging = ({ project, userRole, token, userId }) => {
@@ -8,6 +8,20 @@ const ProjectMessaging = ({ project, userRole, token, userId }) => {
   const [messageText, setMessageText] = useState('');
   const [isSending, setIsSending] = useState(false);
   const messagesEndRef = useRef(null);
+
+  const normalizeId = (value) => {
+    if (!value) return '';
+    if (typeof value === 'string') return value;
+    if (typeof value === 'object' && value._id) return value._id;
+    return String(value);
+  };
+
+  const normalizedUserId = useMemo(() => normalizeId(userId), [userId]);
+
+  // Keep local state in sync with refreshed project data (ProjectDetails polls).
+  useEffect(() => {
+    setMessages(project.messages || []);
+  }, [project?._id, project?.messages]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -70,8 +84,64 @@ const ProjectMessaging = ({ project, userRole, token, userId }) => {
   };
 
   const isCurrentUserMessage = (senderId) => {
-    return senderId === userId;
+    return normalizeId(senderId) === normalizedUserId;
   };
+
+  // Mark unseen messages as seen once the user has loaded them.
+  useEffect(() => {
+    if (!token || !project?._id || !normalizedUserId) return;
+
+    const unseen = (messages || [])
+      .filter((msg) => {
+        const messageId = msg?._id;
+        if (!messageId) return false;
+
+        const sender = normalizeId(msg.sender);
+        if (!sender || sender === normalizedUserId) return false;
+
+        const seenBy = Array.isArray(msg.seenBy) ? msg.seenBy : [];
+        return !seenBy.some((id) => normalizeId(id) === normalizedUserId);
+      })
+      .slice(-25);
+
+    if (unseen.length === 0) return;
+
+    let cancelled = false;
+
+    const markSeen = async () => {
+      const results = await Promise.allSettled(
+        unseen.map((msg) =>
+          api.put(
+            `/api/projects/${project._id}/messages/${msg._id}/seen`,
+            {},
+            { headers: { Authorization: `Bearer ${token}` } }
+          )
+        )
+      );
+
+      if (cancelled) return;
+
+      const anySuccess = results.some((r) => r.status === 'fulfilled');
+      if (!anySuccess) return;
+
+      setMessages((prev) =>
+        (prev || []).map((msg) => {
+          if (!msg?._id) return msg;
+          const matched = unseen.some((u) => u._id === msg._id);
+          if (!matched) return msg;
+
+          const seenBy = Array.isArray(msg.seenBy) ? msg.seenBy : [];
+          const already = seenBy.some((id) => normalizeId(id) === normalizedUserId);
+          return already ? msg : { ...msg, seenBy: [...seenBy, normalizedUserId] };
+        })
+      );
+    };
+
+    markSeen();
+    return () => {
+      cancelled = true;
+    };
+  }, [messages, token, project?._id, normalizedUserId]);
 
   return (
     <div className="project-messaging">
@@ -90,7 +160,7 @@ const ProjectMessaging = ({ project, userRole, token, userId }) => {
           <div className="messages-list">
             {messages.map((msg, idx) => (
               <div
-                key={idx}
+                key={msg._id || idx}
                 className={`message-bubble ${isCurrentUserMessage(msg.sender) ? 'sent' : 'received'}`}
               >
                 <div className="message-header-bubble">

@@ -8,28 +8,31 @@ export const showNotification = (options) => {
     type = 'info',
     title,
     message,
-    duration = 5000
+    duration,
+    category,
+    link,
+    meta
   } = options;
 
   const event = new CustomEvent('showNotification', {
-    detail: { type, title, message, duration }
+    detail: { type, title, message, duration, category, link, meta }
   });
 
   window.dispatchEvent(event);
 };
 
-export const showSuccess = (message, title = 'Success') => {
-  showNotification({ type: 'success', title, message });
+export const showSuccess = (message, title = 'Success', extra = {}) => {
+  showNotification({ type: 'success', title, message, ...extra });
 };
 
-export const showError = (message, title = 'Error') => {
-  showNotification({ type: 'error', title, message });
+export const showError = (message, title = 'Error', extra = {}) => {
+  showNotification({ type: 'error', title, message, ...extra });
 };
 
-export const showWarning = (message, title = 'Warning') => {
-  showNotification({ type: 'warning', title, message });
+export const showWarning = (message, title = 'Warning', extra = {}) => {
+  showNotification({ type: 'warning', title, message, ...extra });
 };
 
-export const showInfo = (message, title = 'Info') => {
-  showNotification({ type: 'info', title, message });
+export const showInfo = (message, title = 'Info', extra = {}) => {
+  showNotification({ type: 'info', title, message, ...extra });
 };

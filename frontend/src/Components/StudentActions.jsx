@@ -1,7 +1,9 @@
 import './ActionPanels.css';
+import { normalizeStatus } from '../utils/statusUtils';
 
 const StudentActions = ({ project, onOpenPrivateChat, mentorId, mentorName }) => {
-  const canSubmit = ['In Progress', 'Revision Requested'].includes(project.status);
+  const normalizedStatus = normalizeStatus(project?.status);
+  const canSubmit = ['in progress', 'revision requested', 'revision_requested', 'rejected'].includes(normalizedStatus);
   const hasSubmitted = project.submissions && project.submissions.length > 0;
 
   return (
