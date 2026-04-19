@@ -1,14 +1,25 @@
-import { CLIENT_WORKFLOW_STEPS, getStatusStepIndex } from '../utils/statusUtils';
+import { getStatusStepIndex } from '../utils/statusUtils';
 import './ProjectProgressTracker.css';
 
 const ProjectProgressTracker = ({ project }) => {
-  const currentIndex = getStatusStepIndex(project);
+  const legacyIndex = getStatusStepIndex(project);
+  const currentIndex = legacyIndex >= 7 ? 6 : legacyIndex >= 5 ? 5 : legacyIndex;
+
+  const uiSteps = [
+    'Uploaded',
+    'Assigned',
+    'In Progress',
+    'Submitted',
+    'Approved',
+    'Payment Done',
+    'Completed',
+  ];
 
   return (
     <section className="details-section">
       <h2>Project Progress</h2>
       <div className="project-progress-tracker" aria-label="Project progress tracker">
-        {CLIENT_WORKFLOW_STEPS.map((step, index) => {
+        {uiSteps.map((step, index) => {
           const state =
             index < currentIndex ? 'is-complete' : index === currentIndex ? 'is-current' : 'is-upcoming';
 

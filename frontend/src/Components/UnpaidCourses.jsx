@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import DummyCourses from './DummyCourses';
-import './Home.css';
+import './CoursesSection.css';
 
 const UnpaidCourses = () => {
   const [signedIn, setSignedIn] = useState(false);

@@ -4,7 +4,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6rem 2rem 2rem;
+  padding: 2.5rem 2rem 2rem;
   background: var(--gradient-primary);
   position: relative;
 }
@@ -411,7 +411,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 6rem 2rem 2rem;
+  padding: 2.5rem 2rem 2rem;
   background: var(--gradient-primary);
   position: relative;
 }

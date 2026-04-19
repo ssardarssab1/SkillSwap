@@ -1,11 +1,12 @@
 import { Outlet } from 'react-router-dom';
 import ClientSidebar from './ClientSidebar';
+import './ClientDashboardLayout.css';
 
 const ClientDashboardLayout = () => {
   return (
-    <div className="client-dashboard-layout" style={{ display: 'flex', minHeight: '100vh' }}>
+    <div className="client-dashboard-layout">
       <ClientSidebar />
-      <main style={{ flex: 1, padding: '2rem' }}>
+      <main className="client-dashboard-main">
         <Outlet />
       </main>
     </div>

@@ -1,0 +1,22 @@
+.client-dashboard-layout {
+  display: flex;
+  min-height: calc(100vh - var(--navbar-height));
+  width: 100%;
+  background: var(--gradient-surface);
+}
+
+.client-dashboard-main {
+  flex: 1;
+  padding: 2rem;
+  min-width: 0;
+}
+
+@media (max-width: 980px) {
+  .client-dashboard-layout {
+    flex-direction: column;
+  }
+
+  .client-dashboard-main {
+    padding: 1.25rem;
+  }
+}

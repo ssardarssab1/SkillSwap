@@ -1,6 +1,6 @@
 .project-upload-container {
   min-height: 100vh;
-  padding: 6rem 2rem 2rem;
+  padding: 2.5rem 2rem 2rem;
   background: var(--gradient-surface);
   display: flex;
   justify-content: center;

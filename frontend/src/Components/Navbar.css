@@ -2,7 +2,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1rem 5%;
+  min-height: var(--navbar-height);
+  padding: 0.75rem 5%;
   background: var(--gradient-primary);
   box-shadow: var(--shadow-sm);
   position: fixed;
@@ -29,6 +30,7 @@
   display: flex;
   gap: 1.5rem;
   align-items: center;
+  flex-wrap: wrap;
 }
 
 .nav-link {
@@ -39,6 +41,7 @@
   border-radius: 6px;
   transition: all 0.2s ease;
   font-size: 1rem;
+  line-height: 1.15;
   font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
 }
 

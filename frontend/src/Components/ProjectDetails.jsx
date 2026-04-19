@@ -8,6 +8,7 @@ import ClientPayment from './ClientPayment';
 import ProjectMessaging from './ProjectMessaging';
 import PrivateChat from './PrivateChat';
 import ProjectProgressTracker from './ProjectProgressTracker';
+import ActivityTimeline from './ActivityTimeline';
 import StudentActions from './StudentActions';
 import ClientActions from './ClientActions';
 import MentorActions from './MentorActions';
@@ -491,40 +492,7 @@ const ProjectDetails = () => {
               </div>
             </section>
 
-            {/* Timeline */}
-            {project.timeline && project.timeline.length > 0 && (
-              <section className="details-section">
-                <h2>Timeline</h2>
-                <div className="timeline">
-                  {project.timeline.map((event, idx) => (
-                    <div key={idx} className="timeline-item">
-                      <span className="timeline-date">
-                        {new Date(event.date).toLocaleDateString()}
-                      </span>
-                      <span className="timeline-event">{event.event}</span>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
-
-            {/* Activity Log */}
-            {project.activityLog && project.activityLog.length > 0 && (
-              <section className="details-section">
-                <h2>Activity Log</h2>
-                <div className="activity-log">
-                  {project.activityLog.map((activity, idx) => (
-                    <div key={idx} className="activity-item">
-                      <span className="activity-time">
-                        {new Date(activity.timestamp).toLocaleTimeString()}
-                      </span>
-                      <span className="activity-action">{activity.action}</span>
-                      <p className="activity-desc">{activity.description}</p>
-                    </div>
-                  ))}
-                </div>
-              </section>
-            )}
+            <ActivityTimeline timeline={project.timeline} activityLog={project.activityLog} />
           </div>
 
           {/* Right Column - Actions */}

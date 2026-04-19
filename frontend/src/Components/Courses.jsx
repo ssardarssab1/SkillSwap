@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import './Home.css';
+import './CoursesSection.css';
 
 const courses = [
   {
@@ -26,7 +26,7 @@ const courses = [
 ];
 
 const Courses = () => (
-  <section className="courses-section">
+  <section className="courses-section" aria-label="Courses and payment options">
     <h2 className="courses-title">Courses & Opportunities</h2>
     <div className="courses-grid">
       {courses.map(course => (

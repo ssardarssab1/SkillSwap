@@ -8,6 +8,8 @@ import Login from './Components/Login';
 import Product from './Components/Product';
 import Contact from './Components/Contact';
 import Register from './Components/Register';
+import Privacy from './Components/Privacy';
+import Terms from './Components/Terms';
 import PaidCourses from './Components/PaidCourses';
 import UnpaidCourses from './Components/UnpaidCourses';
 import MentorCourses from './Components/MentorCourses';
@@ -42,6 +44,8 @@ function App() {
           <Route path="/about" element={<About />} />
           <Route path="/product" element={<Product />} />
           <Route path="/contact" element={<Contact />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/terms" element={<Terms />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
           <Route path="/courses/paid" element={<PaidCourses />} />

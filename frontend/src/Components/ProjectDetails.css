@@ -1,5 +1,5 @@
 .project-details-page {
-  padding: 6rem 2rem 3rem;
+  padding: 2.5rem 2rem 3rem;
   min-height: 100vh;
   background: var(--light-gray);
 }
@@ -85,7 +85,7 @@
 
 .pinned-badge {
   background: rgba(249, 115, 22, 0.15);
-  color: #f97316;
+  color: var(--accent-color);
   padding: 0.4rem 0.9rem;
   border-radius: 6px;
   font-weight: 600;
@@ -227,7 +227,7 @@
   padding: 0.5rem 0.85rem;
   border-radius: 999px;
   background: rgba(217, 119, 6, 0.12);
-  color: #b45309;
+  color: var(--warning-color);
   font-size: 0.8rem;
   font-weight: 700;
 }
@@ -465,7 +465,7 @@
   box-shadow: var(--shadow-sm);
   border: 1px solid rgba(15, 76, 92, 0.12);
   position: sticky;
-  top: 120px;
+  top: calc(var(--navbar-height) + 24px);
 }
 
 .actions-panel h3,
@@ -516,7 +516,7 @@
 }
 
 .action-btn.btn-pin {
-  background: #f97316;
+  background: var(--accent-color);
 }
 
 .action-btn.btn-archive {
@@ -606,7 +606,7 @@
 
 @media (max-width: 768px) {
   .project-details-page {
-    padding: 5rem 1.5rem 2rem;
+    padding: 2rem 1.5rem 2rem;
   }
 
   .details-header {
@@ -649,7 +649,7 @@
 
 @media (max-width: 480px) {
   .project-details-page {
-    padding: 4rem 1rem 2rem;
+    padding: 1.5rem 1rem 2rem;
   }
 
   .details-header {

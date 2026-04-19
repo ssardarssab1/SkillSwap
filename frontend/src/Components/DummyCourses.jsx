@@ -1,4 +1,4 @@
-import './Home.css';
+import './CoursesSection.css';
 
 const dummyCourses = {
   paid: [
@@ -13,7 +13,12 @@ const dummyCourses = {
 
 const DummyCourses = ({ type }) => (
   <div className="dummy-courses-list">
-    <h3>{type === 'paid' ? 'Paid Courses' : 'Unpaid Courses'}</h3>
+    <div className="dummy-courses-header">
+      <h3>{type === 'paid' ? 'Paid Courses' : 'Unpaid Courses'}</h3>
+      <span className={`course-pill ${type === 'paid' ? 'is-paid' : 'is-unpaid'}`}>
+        {type === 'paid' ? 'Paid' : 'Free'}
+      </span>
+    </div>
     <ul>
       {dummyCourses[type].map(course => (
         <li key={course.title} className="dummy-course-item">
