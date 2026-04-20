@@ -1,2 +1,10 @@
-.env
+# .env
+# node_modules/
+
 node_modules/
+.env
+backend/.env
+frontend/.env
+backend/.mongodb-binaries/
+dist/
+build/
