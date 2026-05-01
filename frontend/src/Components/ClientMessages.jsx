@@ -40,9 +40,11 @@ const ClientMessages = () => {
       return;
     }
 
-    fetchInbox();
-    const interval = setInterval(fetchInbox, 8000);
-    return () => clearInterval(interval);
+    const load = async () => {
+      await fetchInbox();
+    };
+
+    load();
   }, [token]);
 
   const totalUnread = useMemo(

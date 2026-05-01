@@ -11,6 +11,7 @@ const {
   loadProject,
   requirePaidAccess
 } = require('../middleware/projectAccessMiddleware');
+const { requireEarningEligibility } = require('../middleware/testingPhaseMiddleware');
 const upload = require('../config/multer');
 const {
   confirmProjectPayment,
@@ -239,6 +240,10 @@ router.get('/student', protect, async (req, res) => {
       return res.status(403).json({ message: 'Access denied' });
     }
 
+    // Earning phase gate: student must complete a course and pass its mentor test.
+    // This keeps earning-projects locked until the testing phase is cleared.
+    return requireEarningEligibility()(req, res, async () => {
+
     // Update statuses based on deadline before returning
     await updateProjectStatusByDeadline();
 
@@ -246,6 +251,7 @@ router.get('/student', protect, async (req, res) => {
       .populate('assignedMentors', 'name email');
 
     res.json(projects);
+    });
   } catch (err) {
     res.status(500).json({ message: 'Server error' });
   }
@@ -445,6 +451,11 @@ router.post('/:id/submit', protect, upload.array('files', 10), async (req, res) 
     if (req.user.role !== 'student') {
       return res.status(403).json({ message: 'Access denied' });
     }
+
+    // Earning phase gate: only eligible students can submit earning work.
+    await new Promise((resolve, reject) =>
+      requireEarningEligibility()(req, res, (err) => (err ? reject(err) : resolve()))
+    );
 
     console.log('[submit] content-type:', req.headers['content-type']);
     console.log('[submit] body keys:', Object.keys(req.body || {}));

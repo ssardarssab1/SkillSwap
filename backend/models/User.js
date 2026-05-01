@@ -26,6 +26,21 @@ const userSchema = new mongoose.Schema({
   expertise: {
     type: [String],
     default: []
+  },
+
+  bio: {
+    type: String,
+    default: ''
+  },
+
+  profileImage: {
+    type: String,
+    default: ''
+  },
+
+  experience: {
+    type: String,
+    default: ''
   }
 });
 

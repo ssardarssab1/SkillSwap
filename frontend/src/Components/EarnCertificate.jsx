@@ -158,8 +158,8 @@ const EarnCertificate = () => {
           <h2>Ready to Start Your Journey?</h2>
           <p>Explore our courses and begin earning certificates today</p>
           <div className="cta-buttons">
-            <a href="/courses/unpaid" className="btn btn-primary">Browse Free Courses</a>
-            <a href="/courses/paid" className="btn btn-secondary">Explore Premium Courses</a>
+            <a href="/courses?type=free" className="btn btn-primary">Browse Free Courses</a>
+            <a href="/courses?type=paid" className="btn btn-secondary">Explore Premium Courses</a>
           </div>
         </section>
       </div>

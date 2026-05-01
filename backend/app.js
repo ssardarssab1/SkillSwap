@@ -7,9 +7,14 @@ const rateLimit = require('express-rate-limit');
 const authRoutes = require('./routes/auth.routes');
 const fileRoutes = require('./routes/fileRoutes');
 const paymentRoutes = require('./routes/paymentRoutes');
+const coursePaymentsRoutes = require('./routes/coursePayments.routes');
 const userRoutes = require('./routes/userRoutes');
 const projectRoutes = require('./routes/projectRoutes');
 const messageRoutes = require('./routes/messageRoutes');
+const courseRoutes = require('./routes/course.routes');
+const testRoutes = require('./routes/test.routes');
+const resultRoutes = require('./routes/result.routes');
+const miniProjectRoutes = require('./routes/miniProjectSubmission.routes');
 const { env } = require('./config/env');
 const mongoose = require('mongoose');
 
@@ -86,14 +91,22 @@ app.use('/api/auth', authLimiter, authRoutes);
 app.use('/api', apiLimiter);
 app.use('/api/files', fileRoutes);
 app.use('/api/payment', paymentRoutes);
+app.use('/api/payments', coursePaymentsRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/projects', projectRoutes);
 app.use('/api/messages', messageRoutes);
+app.use('/api/courses', courseRoutes);
+app.use('/api/tests', testRoutes);
+app.use('/api/results', resultRoutes);
+app.use('/api/mini-projects', miniProjectRoutes);
 
 app.use((error, _req, res, next) => {
   if (!error) {
     return next();
   }
+
+  // Always log server-side so debugging doesn't rely on client messages.
+  console.error(error);
 
   if (error.name === 'MulterError') {
     const message =
@@ -107,9 +120,29 @@ app.use((error, _req, res, next) => {
     return res.status(403).json({ message: 'Request origin is not allowed' });
   }
 
+  if (error.name === 'ValidationError') {
+    const issues = Object.values(error.errors || {}).map((e) => e.message);
+    return res.status(400).json({ message: error.message, issues });
+  }
+
+  if (error.name === 'CastError') {
+    const field = error.path ? String(error.path) : 'id';
+    return res.status(400).json({ message: `Invalid ${field}` });
+  }
+
+  if (error.code === 11000) {
+    return res.status(409).json({ message: 'Duplicate key error' });
+  }
+
   const status = error.status || 500;
-  const message = status >= 500 ? 'Server error' : error.message;
-  return res.status(status).json({ message });
+  const message = error.message || (status >= 500 ? 'Server error' : 'Request failed');
+  const payload = { message };
+
+  if (!env.isProduction && error.stack) {
+    payload.stack = error.stack;
+  }
+
+  return res.status(status).json(payload);
 });
 
 module.exports = app;

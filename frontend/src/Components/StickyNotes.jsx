@@ -14,7 +14,7 @@ const StickyNotes = () => {
   const handleLearnAndShare = () => {
     if (isLoggedIn()) {
       // Redirect to courses or learning pages
-      navigate('/courses/unpaid');
+      navigate('/courses');
     } else {
       // Redirect to signup/register page
       navigate('/register');

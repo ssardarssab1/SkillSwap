@@ -21,6 +21,12 @@ const Notifications = () => {
     initialized: false,
   });
 
+  const courseNotificationSnapshotRef = useRef({
+    // key: `${courseId}:${createdAt}:${message}`
+    items: {},
+    initialized: false,
+  });
+
   const createId = () => {
     if (typeof crypto !== 'undefined' && crypto.randomUUID) {
       return crypto.randomUUID();
@@ -32,6 +38,7 @@ const Notifications = () => {
   useEffect(() => {
     const handleNotification = (event) => {
       const notification = event.detail;
+      console.log('Notification event received:', notification);
       const id = createId();
 
       const entry = {
@@ -174,7 +181,7 @@ const Notifications = () => {
     };
 
     fetchInbox();
-    intervalId = setInterval(fetchInbox, 10000);
+    intervalId = setInterval(fetchInbox, 30000);
     return () => {
       cancelled = true;
       if (intervalId) clearInterval(intervalId);
@@ -254,7 +261,64 @@ const Notifications = () => {
     };
 
     fetchProjectInbox();
-    intervalId = setInterval(fetchProjectInbox, 10000);
+    intervalId = setInterval(fetchProjectInbox, 30000);
+
+    return () => {
+      cancelled = true;
+      if (intervalId) clearInterval(intervalId);
+    };
+  }, []);
+
+  useEffect(() => {
+    const token = localStorage.getItem('token');
+    if (!token) return;
+
+    let intervalId;
+    let cancelled = false;
+
+    const fetchCourseNotifications = async () => {
+      try {
+        const res = await api.get('/api/courses/notifications', {
+          headers: { Authorization: `Bearer ${token}` },
+        });
+
+        if (cancelled) return;
+
+        const list = Array.isArray(res.data) ? res.data : [];
+        const snapshot = courseNotificationSnapshotRef.current;
+
+        if (!snapshot.initialized) {
+          snapshot.initialized = true;
+          snapshot.items = list.reduce((acc, item) => {
+            const key = `${item.courseId}:${item.createdAt}:${item.message}`;
+            acc[key] = true;
+            return acc;
+          }, {});
+          return;
+        }
+
+        list.forEach((item) => {
+          const key = `${item.courseId}:${item.createdAt}:${item.message}`;
+          if (snapshot.items[key]) return;
+
+          showNotification({
+            type: item.type === 'payment' ? 'info' : item.type || 'info',
+            category: item.type || 'course',
+            title: item.title || item.courseTitle || 'Course Update',
+            message: item.message || 'You have a new course notification.',
+            link: item.link || `/courses/${item.courseId}`,
+            meta: { courseId: item.courseId },
+          });
+
+          snapshot.items[key] = true;
+        });
+      } catch (_err) {
+        // silent
+      }
+    };
+
+    fetchCourseNotifications();
+    intervalId = setInterval(fetchCourseNotifications, 30000);
 
     return () => {
       cancelled = true;

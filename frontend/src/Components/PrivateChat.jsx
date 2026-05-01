@@ -1,17 +1,38 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import api from '../lib/api';
 import { showError } from '../utils/notificationService';
 import './PrivateChat.css';
 
-const PrivateChat = ({ projectId, otherId, otherName, token, onClose }) => {
+const PrivateChat = ({ projectId, courseId, otherId, otherName, token, onClose }) => {
   const [messages, setMessages] = useState([]);
   const [messageText, setMessageText] = useState('');
   const [isSending, setIsSending] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
   const messagesEndRef = useRef(null);
+  const hasMarkedSeenRef = useRef(false);
 
   const currentUser = JSON.parse(localStorage.getItem('user') || '{}');
   const currentUserId = currentUser._id || currentUser.id;
+
+  const context = useMemo(() => {
+    if (courseId) {
+      return {
+        type: 'course',
+        id: courseId,
+        getChatUrl: (other) => `/api/messages/course/${courseId}/${other}`,
+        sendUrl: (other) => `/api/messages/course/${courseId}/${other}/send`,
+        markSeenUrl: (other) => `/api/messages/course/${courseId}/${other}/mark-seen`,
+      };
+    }
+
+    return {
+      type: 'project',
+      id: projectId,
+      getChatUrl: (other) => `/api/messages/${projectId}/${other}`,
+      sendUrl: (other) => `/api/messages/${projectId}/${other}/send`,
+      markSeenUrl: (other) => `/api/messages/${projectId}/${other}/mark-seen`,
+    };
+  }, [courseId, projectId]);
 
   const scrollToBottom = () => {
     messagesEndRef.current?.scrollIntoView({ behavior: 'smooth' });
@@ -23,8 +44,14 @@ const PrivateChat = ({ projectId, otherId, otherName, token, onClose }) => {
 
   const loadChat = async () => {
     try {
-      const res = await api.get(`/api/messages/${projectId}/${otherId}`, {
+      console.log('User role:', currentUser.role);
+      const res = await api.get(context.getChatUrl(otherId), {
         headers: { Authorization: `Bearer ${token}` },
+        params: {
+          courseId: courseId || undefined,
+          senderId: currentUserId,
+          receiverId: otherId,
+        },
       });
 
       setMessages(res.data.messages || []);
@@ -35,25 +62,33 @@ const PrivateChat = ({ projectId, otherId, otherName, token, onClose }) => {
       setIsLoading(false);
     }
 
-    // Non-blocking: marking messages as seen should not surface an error if chat loaded successfully.
-    try {
-      await api.put(
-        `/api/messages/${projectId}/${otherId}/mark-seen`,
-        {},
-        { headers: { Authorization: `Bearer ${token}` } }
-      );
-    } catch (err) {
-      console.warn('Failed to mark messages as seen', err);
+    // Non-blocking: mark seen once per chat open (avoid hammering the API on each refresh).
+    if (!hasMarkedSeenRef.current) {
+      hasMarkedSeenRef.current = true;
+      try {
+        await api.put(
+          context.markSeenUrl(otherId),
+          {
+            courseId: courseId || undefined,
+            senderId: currentUserId,
+            receiverId: otherId,
+          },
+          { headers: { Authorization: `Bearer ${token}` } }
+        );
+      } catch (err) {
+        console.warn('Failed to mark messages as seen', err);
+      }
     }
   };
 
   useEffect(() => {
     setIsLoading(true);
+    hasMarkedSeenRef.current = false;
     loadChat();
 
-    const interval = setInterval(loadChat, 5000);
+    const interval = setInterval(loadChat, 25000);
     return () => clearInterval(interval);
-  }, [projectId, otherId, token]);
+  }, [context.type, context.id, otherId, token]);
 
   const handleSendMessage = async (e) => {
     e.preventDefault();
@@ -66,14 +101,27 @@ const PrivateChat = ({ projectId, otherId, otherName, token, onClose }) => {
     setIsSending(true);
 
     try {
+      const payload = {
+        message: messageText,
+        senderId: currentUserId,
+        receiverId: otherId,
+        ...(context.type === 'course' ? { courseId } : { projectId })
+      };
+
+      console.log('Sending course chat payload:', {
+        courseId: courseId || null,
+        senderId: currentUserId,
+        receiverId: otherId,
+      });
       const res = await api.post(
-        `/api/messages/${projectId}/${otherId}/send`,
-        { message: messageText },
+        context.sendUrl(otherId),
+        payload,
         { headers: { Authorization: `Bearer ${token}` } }
       );
 
       setMessages(res.data.messages || []);
       setMessageText('');
+      await loadChat();
     } catch (err) {
       showError(err.response?.data?.message || 'Failed to send message', 'Send Failed');
     } finally {
@@ -107,7 +155,7 @@ const PrivateChat = ({ projectId, otherId, otherName, token, onClose }) => {
         <div className="chat-header">
           <div className="chat-title">
             <h3>Private Conversation with {otherName}</h3>
-            <span className="chat-subtitle">Private - Only you two can see this</span>
+            <span className="chat-subtitle">Private ({context.type}) - Only you two can see this</span>
           </div>
           <button className="btn-close-chat" onClick={onClose}>
             X
@@ -177,4 +225,3 @@ const PrivateChat = ({ projectId, otherId, otherName, token, onClose }) => {
 };
 
 export default PrivateChat;
-

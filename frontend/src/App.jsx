@@ -10,9 +10,13 @@ import Contact from './Components/Contact';
 import Register from './Components/Register';
 import Privacy from './Components/Privacy';
 import Terms from './Components/Terms';
-import PaidCourses from './Components/PaidCourses';
-import UnpaidCourses from './Components/UnpaidCourses';
 import MentorCourses from './Components/MentorCourses';
+import CoursesLanding from './Components/CoursesLanding';
+import CourseDetails from './Components/CourseDetails';
+import CourseLearning from './Components/CourseLearning';
+import TestPage from './Components/TestPage';
+import MentorDirectory from './Components/MentorDirectory';
+import MentorProfile from './Components/MentorProfile';
 import Projects from './Components/Projects';
 import ProjectUpload from './Components/ProjectUpload';
 import ProjectDetails from './Components/ProjectDetails';
@@ -48,9 +52,37 @@ function App() {
           <Route path="/terms" element={<Terms />} />
           <Route path="/login" element={<Login />} />
           <Route path="/register" element={<Register />} />
-          <Route path="/courses/paid" element={<PaidCourses />} />
-          <Route path="/courses/unpaid" element={<UnpaidCourses />} />
-          <Route path="/courses/mentor" element={<MentorCourses />} />
+          <Route path="/courses" element={<CoursesLanding />} />
+          <Route path="/courses/:id" element={<CourseDetails />} />
+          <Route path="/mentors" element={<MentorDirectory />} />
+          <Route path="/mentors/:id" element={<MentorProfile />} />
+
+          <Route
+            path="/courses/:id/learn"
+            element={
+              <ProtectedRoute allowedRoles={['student', 'mentor']}>
+                <CourseLearning />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/courses/:id/test"
+            element={
+              <ProtectedRoute allowedRoles={['student']}>
+                <TestPage />
+              </ProtectedRoute>
+            }
+          />
+
+          <Route
+            path="/courses/mentor"
+            element={
+              <ProtectedRoute allowedRoles={['mentor']}>
+                <MentorCourses />
+              </ProtectedRoute>
+            }
+          />
           <Route path="/projects" element={<Projects />} />
 
           <Route

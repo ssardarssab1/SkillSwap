@@ -201,6 +201,122 @@
   gap: 0.5rem;
 }
 
+/* ====== MENTOR PROFILE EDITOR ====== */
+.mentor-profile-editor {
+  max-width: 1200px;
+  margin: 0 auto 2.5rem;
+  padding: 1.5rem 2rem;
+  background: var(--white);
+  border-radius: 16px;
+  border: 1px solid rgba(15, 76, 92, 0.12);
+  box-shadow: var(--shadow-sm);
+}
+
+.mentor-profile-editor-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.mentor-profile-editor-header .btn-primary {
+  border-radius: 12px;
+  padding: 0.75rem 1rem;
+}
+
+.mentor-profile-editor-header h2 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+.mentor-profile-editor-sub {
+  margin: 0.35rem 0 0;
+  color: var(--text-secondary);
+  font-weight: 600;
+}
+
+.mentor-profile-editor-form {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.mentor-profile-field {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.mentor-profile-field label {
+  font-size: 0.85rem;
+  font-weight: 900;
+  color: var(--text-primary);
+}
+
+.mentor-profile-field input,
+.mentor-profile-field textarea {
+  width: 100%;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  padding: 0.75rem 0.9rem;
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--text-primary);
+}
+
+.mentor-profile-field textarea {
+  min-height: 120px;
+  resize: vertical;
+  grid-column: 1 / -1;
+}
+
+.mentor-profile-editor-help {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.mentor-profile-editor-error {
+  margin-bottom: 0.75rem;
+  padding: 0.85rem 0.9rem;
+  border-radius: 12px;
+  border: 1px solid rgba(185, 28, 28, 0.25);
+  background: rgba(185, 28, 28, 0.06);
+  color: var(--danger-color);
+  font-weight: 700;
+}
+
+.mentor-profile-editor-loading {
+  color: var(--text-secondary);
+  font-weight: 700;
+}
+
+.mentor-profile-image-preview {
+  width: 100%;
+  max-width: 360px;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 76, 92, 0.12);
+  background: var(--surface-2);
+}
+
+.mentor-profile-image-preview img {
+  display: block;
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+@media (max-width: 980px) {
+  .mentor-profile-editor-form {
+    grid-template-columns: 1fr;
+  }
+
+  .mentor-profile-field textarea {
+    grid-column: auto;
+  }
+}
+
 .btn-post-new span {
   font-size: 1.25rem;
 }

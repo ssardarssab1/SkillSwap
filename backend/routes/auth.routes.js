@@ -9,7 +9,7 @@ const router = express.Router();
 /* ================= REGISTER ================= */
 router.post('/register', async (req, res) => {
   try {
-    const { name, email, password, role, expertise } = req.body;
+    const { name, email, password, role, expertise, bio, profileImage, experience } = req.body;
 
     const existingUser = await User.findOne({ email });
     if (existingUser) {
@@ -23,7 +23,10 @@ router.post('/register', async (req, res) => {
       email,
       password: hashedPassword,
       role,
-      expertise: role === 'mentor' ? expertise : []
+      expertise: role === 'mentor' ? expertise : [],
+      bio: role === 'mentor' ? (bio || '') : '',
+      profileImage: role === 'mentor' ? (profileImage || '') : '',
+      experience: role === 'mentor' ? (experience || '') : ''
     });
 
     res.status(201).json({ message: 'Account created successfully' });

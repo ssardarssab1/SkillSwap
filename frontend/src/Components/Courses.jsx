@@ -3,31 +3,24 @@ import './CoursesSection.css';
 
 const courses = [
   {
-    title: 'Paid Courses',
-    icon: 'fas fa-money-check-alt',
-    description: 'Access premium content and expert-led sessions for advanced skill development.',
-    color: 'var(--primary-color)',
-    link: '/courses/paid'
-  },
-  {
-    title: 'Unpaid Courses',
+    title: 'Browse Courses',
     icon: 'fas fa-book-open',
-    description: 'Explore a wide range of free courses and resources to learn at your own pace in skill swap.',
-    color: 'var(--secondary-color)',
-    link: '/courses/unpaid'
+    description: 'Explore structured courses with lectures, video, and notes — like a real learning platform.',
+    color: 'var(--primary-color)',
+    link: '/courses'
   },
   {
-    title: 'Mentor Opportunities',
+    title: 'Teach on SkillSwap',
     icon: 'fas fa-user-tie',
-    description: 'Become a mentor, share your expertise, and while building your reputation.',
+    description: 'Mentors can create professional courses and manage lectures from one panel.',
     color: 'var(--secondary-color)',
     link: '/courses/mentor'
   }
 ];
 
 const Courses = () => (
-  <section className="courses-section" aria-label="Courses and payment options">
-    <h2 className="courses-title">Courses & Opportunities</h2>
+  <section className="courses-section" aria-label="Courses">
+    <h2 className="courses-title">Learning</h2>
     <div className="courses-grid">
       {courses.map(course => (
         <Link

@@ -97,21 +97,6 @@ const ProjectDetails = () => {
   }, [location.search]);
 
   useEffect(() => {
-    if (!token || !id) return;
-
-    // Keep project details fresh so mentor sees resubmissions without manual reload.
-    const intervalId = setInterval(async () => {
-      try {
-        await fetchProjectDetails();
-      } catch (err) {
-        // Silent polling failure; page-level error handling already exists.
-      }
-    }, 8000);
-
-    return () => clearInterval(intervalId);
-  }, [id, token]);
-
-  useEffect(() => {
     if (!project?.notifications) return;
 
     const notificationCount = project.notifications.length;

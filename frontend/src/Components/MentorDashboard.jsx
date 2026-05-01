@@ -1,9 +1,20 @@
 import { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
-import api from '../lib/api';
+import api, { API_BASE_URL } from '../lib/api';
 import { showSuccess, showError } from '../utils/notificationService';
 import { CLIENT_WORKFLOW_STEPS, getStatusClass } from '../utils/statusUtils';
+import MentorPayments from './MentorPayments';
+import CreateTest from './CreateTest';
+import MentorSubmissions from './MentorSubmissions';
 import './MentorDashboard.css';
+
+const normalizeImageSrc = (value) => {
+  const src = String(value || '').trim();
+  if (!src) return '';
+  if (src.startsWith('http://') || src.startsWith('https://') || src.startsWith('blob:')) return src;
+  if (src.startsWith('/')) return `${API_BASE_URL}${src}`;
+  return src;
+};
 
 const MentorDashboard = () => {
   const [availableProjects, setAvailableProjects] = useState([]);
@@ -16,10 +27,43 @@ const MentorDashboard = () => {
   const [error, setError] = useState('');
   const [assignmentError, setAssignmentError] = useState('');
 
+  const [profileLoading, setProfileLoading] = useState(true);
+  const [profileBusy, setProfileBusy] = useState(false);
+  const [profileError, setProfileError] = useState('');
+  const [profileForm, setProfileForm] = useState({
+    bio: '',
+    profileImage: '',
+    experience: ''
+  });
+
+  const [profileImageFile, setProfileImageFile] = useState(null);
+  const [profileImagePreview, setProfileImagePreview] = useState('');
+
   const token = localStorage.getItem('token');
 
   useEffect(() => {
     if (!token) return;
+
+    // Load mentor profile details
+    api.get('/api/users/profile', {
+      headers: { Authorization: `Bearer ${token}` }
+    })
+    .then(res => {
+      const data = res.data || {};
+      setProfileForm({
+        bio: data.bio || '',
+        profileImage: data.profileImage || '',
+        experience: data.experience || ''
+      });
+      setProfileImagePreview(normalizeImageSrc(data.profileImage || ''));
+      setProfileError('');
+      setProfileLoading(false);
+    })
+    .catch(err => {
+      console.error(err);
+      setProfileError(err.response?.data?.message || 'Failed to load mentor profile');
+      setProfileLoading(false);
+    });
 
     // Fetch available projects for mentor
     api.get('/api/projects/available', {
@@ -63,7 +107,97 @@ const MentorDashboard = () => {
       setLoading(false);
     });
 
+    return undefined;
   }, [token]);
+
+  const onProfileChange = (key, value) => {
+    setProfileForm(prev => ({ ...prev, [key]: value }));
+  };
+
+  const onPickProfileImage = (file) => {
+    setProfileImageFile(file || null);
+
+    if (!file) {
+      setProfileImagePreview(normalizeImageSrc(profileForm.profileImage));
+      return;
+    }
+
+    const objectUrl = URL.createObjectURL(file);
+    setProfileImagePreview(objectUrl);
+  };
+
+  useEffect(() => {
+    return () => {
+      if (profileImagePreview && profileImagePreview.startsWith('blob:')) {
+        try {
+          URL.revokeObjectURL(profileImagePreview);
+        } catch {
+          // ignore
+        }
+      }
+    };
+  }, [profileImagePreview]);
+
+  const onSaveProfile = async () => {
+    if (!token) return;
+
+    setProfileBusy(true);
+    setProfileError('');
+    try {
+      // Upload image first (optional)
+      if (profileImageFile) {
+        const fd = new FormData();
+        fd.append('image', profileImageFile);
+        const imageRes = await api.post('/api/users/profile/image', fd, {
+          headers: { Authorization: `Bearer ${token}` }
+        });
+
+        const updatedImageUser = imageRes.data || {};
+        if (updatedImageUser.profileImage) {
+          setProfileForm((prev) => ({ ...prev, profileImage: updatedImageUser.profileImage }));
+          setProfileImagePreview(normalizeImageSrc(updatedImageUser.profileImage));
+        }
+
+        setProfileImageFile(null);
+      }
+
+      const res = await api.put(
+        '/api/users/profile',
+        {
+          bio: profileForm.bio,
+          experience: profileForm.experience
+        },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+
+      const updated = res.data || {};
+      setProfileForm({
+        bio: updated.bio || '',
+        profileImage: updated.profileImage || '',
+        experience: updated.experience || ''
+      });
+
+      setProfileImagePreview(normalizeImageSrc(updated.profileImage || ''));
+
+      // Keep localStorage user in sync (non-breaking)
+      try {
+        const stored = JSON.parse(localStorage.getItem('user') || 'null');
+        if (stored && typeof stored === 'object') {
+          localStorage.setItem('user', JSON.stringify({ ...stored, ...updated }));
+        }
+      } catch {
+        // ignore
+      }
+
+      showSuccess('Profile updated successfully', 'Saved');
+    } catch (err) {
+      const msg = err.response?.data?.message || 'Failed to update profile';
+      setProfileError(msg);
+      showError(msg, 'Update Failed');
+    } finally {
+      setProfileBusy(false);
+    }
+  };
 
   const handlePickProject = (project) => {
     setSelectedProject(project);
@@ -188,7 +322,88 @@ const MentorDashboard = () => {
         <Link to="/projects/upload" className="btn-post-new">
           <span>➕</span> Post New Project
         </Link>
+
+        <Link to="/courses/mentor#course-create" className="btn-post-new">
+          <span>📚</span> Create Course
+        </Link>
+
+        <Link to="/courses/mentor" className="btn-post-new">
+          <span>🛠️</span> Courses Panel
+        </Link>
+
+        <Link to="/courses/mentor#lecture-add" className="btn-post-new">
+          <span>🎬</span> Add Lecture
+        </Link>
       </div>
+
+      {/* Mentor Profile Editor */}
+      <section className="mentor-profile-editor" aria-label="Edit mentor profile">
+        <div className="mentor-profile-editor-header">
+          <div>
+            <h2>My Mentor Profile</h2>
+            <p className="mentor-profile-editor-sub">Update what students see on your public profile.</p>
+          </div>
+          <button
+            type="button"
+            className="btn-primary"
+            onClick={onSaveProfile}
+            disabled={profileBusy || profileLoading}
+          >
+            {profileBusy ? 'Saving…' : 'Save Profile'}
+          </button>
+        </div>
+
+        {profileError ? <div className="mentor-profile-editor-error">{profileError}</div> : null}
+
+        {profileLoading ? (
+          <div className="mentor-profile-editor-loading">Loading profile…</div>
+        ) : (
+          <div className="mentor-profile-editor-form">
+            <div className="mentor-profile-field">
+              <label htmlFor="mentorBio">Bio</label>
+              <textarea
+                id="mentorBio"
+                value={profileForm.bio}
+                onChange={(e) => onProfileChange('bio', e.target.value)}
+                placeholder="Write a short bio for students (2–4 sentences)"
+              />
+            </div>
+
+            <div className="mentor-profile-field">
+              <label htmlFor="mentorExperience">Experience</label>
+              <input
+                id="mentorExperience"
+                value={profileForm.experience}
+                onChange={(e) => onProfileChange('experience', e.target.value)}
+                placeholder="e.g., 5+ years in React, ex-Company, Freelance"
+              />
+            </div>
+
+            <div className="mentor-profile-field">
+              <label htmlFor="mentorProfileImage">Profile Image</label>
+              <input
+                id="mentorProfileImage"
+                type="file"
+                accept="image/png,image/jpeg,image/webp"
+                onChange={(e) => onPickProfileImage(e.target.files?.[0] || null)}
+              />
+
+              {profileImagePreview ? (
+                <div className="mentor-profile-image-preview" aria-label="Profile image preview">
+                  <img src={profileImagePreview} alt="Profile preview" />
+                </div>
+              ) : (
+                <div className="mentor-profile-editor-help">No profile image uploaded yet.</div>
+              )}
+
+              <div className="mentor-profile-editor-help">
+                Choose an image from your device. It will be uploaded when you click Save Profile.
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+
       <div className="workflow-panel">
         <div className="workflow-header">
           <h3>Project Workflow</h3>
@@ -204,6 +419,12 @@ const MentorDashboard = () => {
       </div>
 
       {error && <div className="error-banner">{error}</div>}
+
+      <MentorPayments />
+
+      <CreateTest />
+
+      <MentorSubmissions />
 
       {/* My Active Projects */}
       <section className="projects-section">
